@@ -30,6 +30,9 @@ detection, and automated video rendering.
 | HTML, CSS, JavaScript | User interface |
 | JSON | Project persistence |
 | unittest | Automated regression testing |
+| Flask | Backend web framework and HTTP API |
+| PyAV | Media inspection and validation |
+| GitHub Actions | Continuous integration |
 
 ## Architecture
 
