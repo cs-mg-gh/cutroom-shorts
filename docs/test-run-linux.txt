@@ -1,0 +1,27 @@
+test_edit_requires_local_header (tests.test_core.ApiTests.test_edit_requires_local_header) ... ok
+test_get_routes (tests.test_core.ApiTests.test_get_routes) ... ok
+test_invalid_edit (tests.test_core.ApiTests.test_invalid_edit) ... ok
+test_save_and_busy_conflict (tests.test_core.ApiTests.test_save_and_busy_conflict) ... ok
+test_submission_queues_job (tests.test_core.ApiTests.test_submission_queues_job) ... ok
+test_pipeline_and_export_history (tests.test_core.RenderTests.test_pipeline_and_export_history) ... ok
+test_ass_timestamp (tests.test_core.UnitTests.test_ass_timestamp) ... ok
+test_caption_generation (tests.test_core.UnitTests.test_caption_generation) ... ok
+test_empty_transcript (tests.test_core.UnitTests.test_empty_transcript) ... ok
+test_highlight_bounds_and_non_overlap (tests.test_core.UnitTests.test_highlight_bounds_and_non_overlap) ... ok
+test_untrusted_urls (tests.test_core.UnitTests.test_untrusted_urls) ... ok
+test_youtube_normalization (tests.test_core.UnitTests.test_youtube_normalization) ... ok
+test_caption_gap_and_character_limit (tests.test_project_lifecycle.CaptionTests.test_caption_gap_and_character_limit) ... ok
+test_punch_and_trim_boundaries (tests.test_project_lifecycle.CaptionTests.test_punch_and_trim_boundaries) ... ok
+test_caption_api_matches_export_and_does_not_save (tests.test_project_lifecycle.ProjectTests.test_caption_api_matches_export_and_does_not_save) ... ok
+test_caption_api_validation_and_guard (tests.test_project_lifecycle.ProjectTests.test_caption_api_validation_and_guard) ... ok
+test_delete_busy_is_rejected (tests.test_project_lifecycle.ProjectTests.test_delete_busy_is_rejected) ... ok
+test_delete_removes_only_target_and_persistence (tests.test_project_lifecycle.ProjectTests.test_delete_removes_only_target_and_persistence) ... ok
+test_delete_requires_local_write_guard (tests.test_project_lifecycle.ProjectTests.test_delete_requires_local_write_guard) ... ok
+test_delete_waits_for_final_persistence (tests.test_project_lifecycle.ProjectTests.test_delete_waits_for_final_persistence) ... ok
+test_failed_disk_cleanup_retries_on_restart (tests.test_project_lifecycle.ProjectTests.test_failed_disk_cleanup_retries_on_restart) ... ok
+test_symlink_cannot_delete_another_project (tests.test_project_lifecycle.ProjectTests.test_symlink_cannot_delete_another_project) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.391s
+
+OK

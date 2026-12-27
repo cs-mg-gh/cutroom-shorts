@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cutroom • Night studio</title><link rel="stylesheet" href="/static/night.css"></head>
+<body>
+<aside><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="1" y="1" width="28" height="28" rx="8" fill="#278bf7"/><path fill="white" d="M7 8h8L8 22H5zM18 7l8 8-15 8z"/></svg>Cutroom</div>
+<nav></nav><div class="sidefoot"><span class="dot"></span> On this Mac<small>Cutroom 2.1.1 · Mac</small></div></aside>
+<main><header><span class="line"><span class="muted">Workspace</span><span class="muted">/</span><b id="crumb">Dashboard</b></span><span class="line"><span id="busy"></span><button id="new">＋ New project</button></span></header>
+<div id="frame">
+<section id="dashboard">
+<div class="heading"><div><h1>Create shorts</h1><p>Find highlights, frame your shot and style the captions.</p></div></div>
+<div class="grid">
+<form id="form" class="panel">
+<div class="tabs"><button type="button" id="linktab" class="on">YouTube link</button><button type="button" id="filetab">Upload video</button></div>
+<label id="urlbox">Video URL<input type="url" name="url" id="url" required placeholder="https://www.youtube.com/watch?v=..."></label>
+<label id="filebox" hidden>Video file<input type="file" name="video" id="file" accept="video/*" disabled></label>
+<label>Project name <span class="muted">· Optional</span><input name="title" maxlength="100" placeholder="Use the source name"></label>
+<div class="pair"><label>Max length<select name="length"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select></label>
+<label>Clip limit<select name="count"><option value="1">1 clip</option><option value="2">2 clips</option><option value="3" selected>3 clips</option></select></label>
+<label>Resolution<select name="width" id="resolution"><option value="1080" selected>1080p · Full HD</option><option value="1440">1440p · QHD</option><option value="2160">2160p · 4K UHD</option></select></label>
+<label>Framing<select id="mode" name="mode"><option value="face">Follow largest face</option><option value="center">Center crop</option><option value="fit">Full frame + blur</option></select></label></div>
+<div class="styles"></div>
+<button class="primary wide" id="generate">Generate clips</button><small id="note">Up to 4 GB · Use footage you have permission to edit.</small></form>
+<div class="panel display"><div class="between"><b>Phone preview</b><span class="badge">9:16</span></div><div id="mock"></div><small id="size"></small></div>
+</div><h2>Recent projects</h2><div id="recent"></div></section>
+<section id="projects" hidden><h1>Projects</h1><p>Open a saved project to refine its highlights.</p><input type="search" placeholder="Search projects" id="search" aria-label="Search projects"><div id="library"></div></section>
+<section id="editor" hidden><div id="studio"></div></section>
+<section id="exports" hidden><h1>Exports</h1><p>Every render stays available on this computer.</p><div id="downloads"></div></section>
+</div></main>
+<div id="toast" role="status" hidden></div>
+<script src="/static/studio.js"></script></body></html>

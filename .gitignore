@@ -1,0 +1,21 @@
+# Local project data, user media, caches and environment
+/exports/
+/benchmark-results/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.raw
+*.ass
+*.gguf
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+.pytest_cache/
+.coverage
