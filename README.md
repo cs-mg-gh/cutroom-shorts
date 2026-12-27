@@ -1,72 +1,161 @@
-# Cutroom 2.1.1 | AI-assisted video processing
+# Cutroom
 
-Cutroom is a local-first video editor designed to turn longer recordings into captioned, ranked vertical clips for YouTube Shorts. This engineering revision refactors the 2.1 processing pipeline into modules, adds permanent project deletion and shares one caption event timeline between preview and export. It also includes regression tests, performance measurements and documentation. It is not a cloud service.
+AI-assisted video processing for short-form content.
+
+Cutroom is a local-first video processing application that transforms
+long-form videos into ranked, captioned vertical clips for YouTube Shorts.
+It combines speech recognition, computer vision, heuristic highlight
+detection, and automated video rendering.
 
 ## Features
 
-- Local upload or supported YouTube URL import (only use media you have permission to edit; no access restrictions are bypassed).
-- CPU-based Faster-Whisper transcription with word timestamps, heuristic highlight ranking, and up to three clips.
-- Center crop, full-frame blur, or largest-face-based vertical reframing with OpenCV.
-- Editable word-level captions with a single Python timeline for preview/export, trim controls, export history, and JSON persistence.
-- Confirmed full-project deletion; queued/running projects cannot be deleted.
-- H.264/AAC MP4 exports at 1080×1920, 1440×2560 or 2160×3840; upscaling does not create new source detail.
+- Video upload and YouTube URL import
+- Automated transcription with word-level timestamps
+- Highlight detection and ranking
+- Intelligent vertical reframing using face detection
+- Customizable captions with live preview
+- Adjustable clip boundaries
+- 1080p, 1440p, and 4K vertical video exports
+- Persistent project management and export history
+- Local processing and storage
 
-## Run on the original target: Intel macOS
+## Tech Stack
 
-Extract into a new folder so existing projects are untouched. In Terminal, enter that folder and run:
+| Technology | Purpose |
+|---|---|
+| Python | Backend and processing pipeline |
+| Faster-Whisper | Speech recognition |
+| OpenCV | Computer vision and face detection |
+| FFmpeg | Video processing and rendering |
+| HTML, CSS, JavaScript | User interface |
+| JSON | Project persistence |
+| unittest | Automated regression testing |
+
+## Architecture
+
+```text
+Video Input
+    |
+    v
+Media Processing
+    |
+    v
+Speech Recognition
+    |
+    v
+Highlight Detection & Ranking
+    |
+    v
+Clip Selection & Reframing
+    |
+    v
+Caption Timeline
+    |
+    v
+Preview & Export
+```
+
+## Getting Started
+
+### macOS (Intel)
+
+Clone the repository:
+
+```bash
+git clone https://github.com/cs-mg-gh/cutroom-shorts.git
+cd cutroom-shorts
+```
+
+Launch the application:
 
 ```bash
 bash Start.command
 ```
 
-The original launcher provisions Python 3.12 and pinned dependencies in your user-specific Application Support directory, verifies the uv bootstrap SHA-256 and checks FFmpeg subtitle support. First launch and first model download require internet. No Homebrew or Qwen installation is required. It opens a local browser. Stop with Control-C. Select a video or enter an authorized video URL; no demo media is bundled and there is no prefilled URL in this public-repository edition. The original Make-Shorts launcher is retained for compatibility, but no automatic submission occurs until a valid source is supplied.
+The launcher configures the Python environment and checks required
+dependencies. Internet access is required for initial setup and
+speech recognition model downloads.
 
-On other platforms, development setup (not a certified application installer):
+### Manual Setup
+
+Requirements:
+
+- Python 3.12
+- FFmpeg with H.264, AAC, and libass subtitle support
 
 ```bash
-python3.12 -m venv .venv
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+**macOS / Linux**
+
+```bash
 source .venv/bin/activate
+```
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies and start the application:
+
+```bash
 python -m pip install --only-binary=:all: -r requirements.txt
-# Install FFmpeg with libx264, AAC and libass subtitle support separately.
 python app.py
 ```
 
-Use `http://127.0.0.1:5055` unless CUTROOM_PORT is set. Do not expose this development server publicly.
+Open `http://127.0.0.1:5055` in your browser.
 
-## Engineering
+## Testing
 
-- [Refactor and feature changes](docs/CHANGES.md)
-- [Architecture and API](docs/ARCHITECTURE.md)
-- [Tests, scope and known limitations](docs/TESTING.md)
-- [Benchmark procedure](docs/BENCHMARKS.md) and [raw Linux result](docs/benchmark-linux.json)
-- [Publication checklist](docs/PUBLISH.md)
-- [Dependency and licensing notes](docs/THIRD-PARTY.md)
-
-Run tests from the project root with Python and FFmpeg on PATH:
+Run the regression test suite:
 
 ```bash
 python -m unittest discover -v
 ```
 
-Run reproducible synthetic benchmarks (mocked speech recognition, genuine media rendering):
+Run synthetic performance benchmarks:
 
 ```bash
 python -m benchmarks.run --runs 3
 ```
 
-Run a real local speech benchmark using your own authorized video:
+Benchmark with your own video:
 
 ```bash
-python -m benchmarks.run --source /path/to/your-video.mp4 --runs 3
+python -m benchmarks.run --source /path/to/video.mp4 --runs 3
 ```
 
-Real mode includes Whisper model initialization for each isolated run; first run may include download. Warm model files separately for meaningful comparisons. Results are saved to ignored benchmark-results/ by default. No footage is bundled or uploaded by the benchmark.
+Synthetic benchmarks use simulated transcription and actual video
+rendering.
 
-## Status
+## Documentation
 
-This is a separate refactor of 2.1; the original archive remains unchanged. The backend has been split into readable modules, while the original ranking and rendering settings are retained. Deletion and canonical caption event generation are covered by tests. Native Apple Silicon/Windows, multi-user deployment, actual browser UI playback, Qwen, thumbnail generation, 4K performance and real-model performance have not been verified in this engineering pass.
+- [Architecture and API](docs/ARCHITECTURE.md)
+- [Engineering changes](docs/CHANGES.md)
+- [Testing](docs/TESTING.md)
+- [Performance benchmarks](docs/BENCHMARKS.md)
+- [Dependency and licensing notes](docs/THIRD-PARTY.md)
 
-Project data is under exports/; do not share this directory or private footage. Use Delete in Projects or Recent Projects to permanently remove finished projects and their local source, previews, caption files and exports. Files downloaded elsewhere are not touched. A failed disk cleanup is retried on restart. Back up important media first. Use only one instance of Cutroom per project directory. To migrate finished projects, stop both applications and copy the old exports directory into the new folder (do not move it).
+## Platform Support
 
-This repository's source license is not selected yet; see dependency notes before redistributing.
-# cutroom-shorts
+Cutroom was developed for Intel macOS. Manual installation is
+available for other platforms, but native Apple Silicon, Windows,
+and full cross-platform compatibility have not yet been validated.
+
+## Privacy
+
+Video processing and project storage occur locally. Only import
+media you own or have permission to edit.
+
+## Version
+
+2.1.1
+
+## License
+
+Pending license selection.
